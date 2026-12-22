@@ -551,7 +551,7 @@ export const shelfItems = [
     {
         label: '汤粥',
         noteKey: 'porridge',
-        href: '/howtocook/dishes/soup/西红柿鸡蛋汤/西红柿鸡蛋汤',
+        href: '/howtocook/dishes/soup/西红柿鸡蛋汤',
     },
     {
         label: '早餐',
@@ -561,7 +561,7 @@ export const shelfItems = [
     {
         label: '饮料',
         noteKey: 'drink',
-        href: '/howtocook/dishes/drink/柠檬汁/柠檬汁',
+        href: '/howtocook/dishes/drink/柠檬水/柠檬水',
     },
     {
         label: '甜品',

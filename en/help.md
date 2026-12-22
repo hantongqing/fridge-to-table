@@ -13,10 +13,9 @@ Welcome to **MyCook** — a unified kitchen for Chinese home cooking recipes.
 
 | Goal | How |
 |------|-----|
-| By cooking style | [CookLikeHOC](/cooklikehoc/炒菜/README) — stir-fry, braise, soup, etc. |
+| By cooking style | [CookLikeHOC on GitHub](https://github.com/Gar-b-age/CookLikeHOC) — stir-fry, braise, soup, etc. |
 | By ingredient | [HowToCook](/howtocook/dishes/vegetable_dish/西红柿炒鸡蛋) — veg, meat, breakfast… |
-| By photo | [HowToCook Images](/howtocook-images/) |
-| By difficulty | Home page → difficulty cards (0–2 ★ to 6+ ★) |
+| By photo | [HowToCook Images on the original MyCook site](https://mycook.alexander.xin/howtocook-images/) |
 | By what you have | Home → **Fridge** — pick ingredients or spin random |
 
 Press **Ctrl+K** (or **/**) anywhere to search by dish name.
