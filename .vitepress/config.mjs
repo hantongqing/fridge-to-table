@@ -408,9 +408,12 @@ export default defineConfig({
             ctx?.pageData?.relativePath === 'en/404.md';
         if (is404 && html.includes('<div id="app"></div>')) {
             const en = ctx.pageData.relativePath.startsWith('en/');
+            const methodLink = staticDemo
+                ? '<a href="https://github.com/Gar-b-age/CookLikeHOC">CookLikeHOC 源项目</a>'
+                : '<a href="/cooklikehoc/炒菜/README">按做法找</a>';
             const fallback = en
                 ? `<div class="not-found" data-ssr-fallback="1"><p class="not-found-kicker">MyCook</p><h1 class="not-found-title">Page not found</h1><p class="not-found-desc">This link may be wrong or the recipe is not synced yet.</p><div class="not-found-actions"><a class="primary" href="/en/">Home</a><a href="/en/help">Help</a></div></div>`
-                : `<div class="not-found" data-ssr-fallback="1"><p class="not-found-kicker">MyCook</p><h1 class="not-found-title">找不到这个页面</h1><p class="not-found-desc">地址可能写错了，或这道菜还没同步上来。从下面入口继续即可。</p><div class="not-found-suggestions"><a href="/">首页</a><a href="/cooklikehoc/炒菜/README">按做法找</a><a href="/mcp-guide">MCP 指南</a><a href="/help">帮助</a></div><div class="not-found-actions"><a class="primary" href="/">回首页</a></div></div>`;
+                : `<div class="not-found" data-ssr-fallback="1"><p class="not-found-kicker">MyCook</p><h1 class="not-found-title">找不到这个页面</h1><p class="not-found-desc">地址可能写错了，或这道菜还没同步上来。从下面入口继续即可。</p><div class="not-found-suggestions"><a href="/">首页</a>${methodLink}<a href="/mcp-guide">MCP 指南</a><a href="/help">帮助</a></div><div class="not-found-actions"><a class="primary" href="/">回首页</a></div></div>`;
             const siteFallback = fallback.replace(/href="\/(?!\/)/g, `href="${base}`);
             html = html.replace(
                 '<div id="app"></div>',
