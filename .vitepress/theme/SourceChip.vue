@@ -1,14 +1,15 @@
 <script setup>
 import { computed } from "vue";
-import { useRoute, withBase } from "vitepress";
+import { withBase } from "vitepress";
 import { useI18n } from "./composables/useI18n.js";
 import { imagesUrl } from "./sites.js";
+import { useSitePath } from "./composables/useSitePath.js";
 
-const route = useRoute();
+const sitePath = useSitePath();
 const { t } = useI18n();
 
 const source = computed(() => {
-  const path = route.path;
+  const path = sitePath.value;
   if (path.startsWith("/cooklikehoc")) {
     return {
       key: "cooklikehoc",

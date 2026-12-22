@@ -159,7 +159,10 @@ function runNode(script) {
     });
 }
 
-const postSteps = [runNode('scripts/generate-agent-discovery.js')];
+const postSteps = [];
+if (process.env.MYCOOK_STATIC_DEMO !== '1') {
+    postSteps.push(runNode('scripts/generate-agent-discovery.js'));
+}
 if (process.env.SKIP_INTEGRATIONS !== '1') {
     postSteps.push(runNode('scripts/sync-integrations.js'));
 }

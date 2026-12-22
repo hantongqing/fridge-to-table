@@ -1,10 +1,11 @@
 <script setup>
 import { computed, onMounted, ref } from "vue";
-import { withBase } from "vitepress";
+import { useData, withBase } from "vitepress";
 import { useSiteData } from "./composables/useSiteData";
 import { useI18n } from "./composables/useI18n";
 
 const { t } = useI18n();
+const { theme } = useData();
 
 const tab = ref("pantry");
 const selected = ref([]);
@@ -40,7 +41,11 @@ const cookExternalUrl = computed(() => {
   return `https://cook.yunyoujun.cn/?stuff=${encodeURIComponent(selected.value.join(","))}`;
 });
 
-const spinCategories = computed(() => t("home.kitchenPlay.spinCategories"));
+const spinCategories = computed(() =>
+  t("home.kitchenPlay.spinCategories").filter((category) =>
+    !theme.value.staticDemo || category.id !== "cooklikehoc",
+  ),
+);
 
 const spinCategory = ref("all");
 

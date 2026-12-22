@@ -1,17 +1,18 @@
 <script setup>
 import { computed } from 'vue';
-import { useRoute, useRouter, withBase } from 'vitepress';
+import { useRouter, withBase } from 'vitepress';
 import { counterpartPath } from './i18n/messages.js';
 import { useI18n } from './composables/useI18n.js';
+import { useSitePath } from './composables/useSitePath.js';
 
-const route = useRoute();
+const sitePath = useSitePath();
 const router = useRouter();
 const { t, isEn } = useI18n();
 
 const label = computed(() => (isEn.value ? t('langSwitch.toZh') : t('langSwitch.toEn')));
 
 function switchLocale() {
-  router.go(withBase(counterpartPath(route.path)));
+  router.go(withBase(counterpartPath(sitePath.value)));
 }
 </script>
 

@@ -10,7 +10,7 @@ export const INTEGRATIONS = [
         license: 'MIT',
         description: '按手头食材反查菜谱，含 B 站视频链接',
         dataUrl:
-            'https://raw.githubusercontent.com/YunYouJun/cook/main/app/data/recipe.csv',
+            'https://raw.githubusercontent.com/YunYouJun/cook/main/packages/data/recipe.csv',
         output: 'public/pantry.json',
     },
 ];

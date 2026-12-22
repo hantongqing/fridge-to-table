@@ -1,10 +1,11 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
-import { useRoute, withBase } from "vitepress";
+import { withBase } from "vitepress";
 import { useSiteData } from "./composables/useSiteData";
 import { useI18n } from "./composables/useI18n";
+import { useSitePath } from "./composables/useSitePath.js";
 
-const route = useRoute();
+const sitePath = useSitePath();
 const { loadRecipesIndex } = useSiteData();
 const { t, dateLocale } = useI18n();
 const favorites = ref([]);
@@ -16,13 +17,13 @@ const timerMinutes = ref(5);
 let intervalId = null;
 
 const isDocPage = computed(() => {
-  const path = route.path.replace(/\/$/, "") || "/";
+  const path = sitePath.value.replace(/\/$/, "") || "/";
   const skip = ["/", "/en", "/help", "/en/help", "/about", "/en/about", "/ai-agents", "/en/ai-agents"];
   return !skip.includes(path);
 });
 
 const isFavorite = computed(() =>
-  favorites.value.some((f) => f.path === route.path),
+  favorites.value.some((f) => f.path === sitePath.value),
 );
 
 const loadFavorites = () => {
@@ -42,12 +43,12 @@ const saveFavorites = () => {
 
 const toggleFavorite = () => {
   if (isFavorite.value) {
-    favorites.value = favorites.value.filter((f) => f.path !== route.path);
+    favorites.value = favorites.value.filter((f) => f.path !== sitePath.value);
   } else {
     const title =
-      document.querySelector("h1")?.textContent?.trim() || route.path;
+      document.querySelector("h1")?.textContent?.trim() || sitePath.value;
     favorites.value.push({
-      path: route.path,
+      path: sitePath.value,
       title,
       addedAt: new Date().toISOString(),
     });
@@ -261,7 +262,7 @@ watch(hasActiveTimers, (active) => {
 });
 
 watch(
-  () => route.path,
+  sitePath,
   () => {
     panel.value = null;
   },

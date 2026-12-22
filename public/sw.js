@@ -1,8 +1,9 @@
 // Service Worker for MyCook PWA
-const CACHE_NAME = 'mycook-cache-v9';
-const STATIC_CACHE = 'mycook-static-v9';
 const RUNTIME_TTL_MS = 14 * 24 * 60 * 60 * 1000; // 运行时缓存最多留 14 天
 const BASE_PATH = new URL(self.registration.scope).pathname.replace(/\/$/, '');
+const CACHE_PREFIX = `mycook:${BASE_PATH || '/'}:`;
+const CACHE_NAME = `${CACHE_PREFIX}mycook-cache-v9`;
+const STATIC_CACHE = `${CACHE_PREFIX}mycook-static-v9`;
 const withBase = (value) => `${BASE_PATH}${value}`;
 
 // 导航响应只有确认是 HTML 时才允许入缓存，
@@ -43,7 +44,7 @@ self.addEventListener('activate', (event) => {
       .then((cacheNames) => {
         return Promise.all(
           cacheNames
-            .filter((name) => name !== CACHE_NAME && name !== STATIC_CACHE)
+            .filter((name) => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME && name !== STATIC_CACHE)
             .map((name) => caches.delete(name))
         );
       })

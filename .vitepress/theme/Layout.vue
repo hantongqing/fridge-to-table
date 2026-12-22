@@ -1,6 +1,6 @@
 <script setup>
 import DefaultTheme from "vitepress/theme";
-import { useRoute } from "vitepress";
+import { useData } from "vitepress";
 import { computed, onMounted, watch } from "vue";
 import ReadingProgress from "./ReadingProgress.vue";
 import BackToTop from "./BackToTop.vue";
@@ -16,8 +16,10 @@ import InstallPrompt from "./InstallPrompt.vue";
 import LangSwitch from "./LangSwitch.vue";
 import NotFound from "./NotFound.vue";
 import KitchenAssist from "./KitchenAssist.vue";
+import { useSitePath } from "./composables/useSitePath.js";
 
-const route = useRoute();
+const sitePath = useSitePath();
+const { theme } = useData();
 
 let revealObserver = null;
 
@@ -71,24 +73,24 @@ onMounted(() => {
 });
 
 watch(
-  () => route.path,
+  sitePath,
   () => setTimeout(setupReveal, 150),
 );
 
 const layoutClass = computed(() => {
-  const path = route.path;
+  const path = sitePath.value;
   if (path.startsWith("/cooklikehoc")) return "layout-cooklikehoc";
   if (path.startsWith("/howtocook")) return "layout-howtocook";
   return "";
 });
 
 const showProgress = computed(() => {
-  const path = route.path.replace(/\/$/, "") || "/";
+  const path = sitePath.value.replace(/\/$/, "") || "/";
   return path !== "/" && path !== "/en";
 });
 
 const showSourceChip = computed(() => {
-  const path = route.path;
+  const path = sitePath.value;
   return path.startsWith("/cooklikehoc") || path.startsWith("/howtocook");
 });
 </script>
@@ -116,6 +118,6 @@ const showSourceChip = computed(() => {
     <BackToTop />
     <RecipeSchema />
     <RecipeToolbar />
-    <KitchenAssist />
+    <KitchenAssist v-if="!theme.staticDemo" />
   </div>
 </template>

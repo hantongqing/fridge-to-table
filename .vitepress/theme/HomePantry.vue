@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted } from "vue";
-import { withBase } from "vitepress";
+import { useData, withBase } from "vitepress";
 import { shelfItems, shelfNotes } from "./i18n/messages.js";
 import { useSiteData } from "./composables/useSiteData";
 import { useI18n } from "./composables/useI18n";
@@ -8,11 +8,12 @@ import { imagesUrl } from "./sites.js";
 
 const { stats, loadStats } = useSiteData();
 const { t, locale } = useI18n();
+const { theme } = useData();
 
 const pathKeys = ["cooklikehoc", "howtocook", "images", "pantry"];
 
 const pathItems = computed(() =>
-  pathKeys.map((key) => {
+  pathKeys.filter((key) => !theme.value.staticDemo || key !== "cooklikehoc").map((key) => {
     const p = t(`home.pantry.paths.${key}`);
     const hrefs = {
       cooklikehoc: "/cooklikehoc/炒菜/README",
@@ -48,7 +49,7 @@ const pathItems = computed(() =>
 );
 
 const shelfList = computed(() =>
-  shelfItems.map((item) => ({
+  shelfItems.filter((item) => !theme.value.staticDemo || !item.href.startsWith("/cooklikehoc/")).map((item) => ({
     label: item.label,
     note: shelfNotes[locale.value]?.[item.noteKey] ?? shelfNotes["zh-CN"][item.noteKey],
     href: withBase(item.href),

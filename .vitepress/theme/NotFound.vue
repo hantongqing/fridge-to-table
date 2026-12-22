@@ -1,8 +1,8 @@
 <script setup>
-import { useData } from 'vitepress';
+import { useData, withBase } from 'vitepress';
 import { computed } from 'vue';
 
-const { lang } = useData();
+const { lang, theme } = useData();
 const en = computed(() => String(lang.value || '').startsWith('en'));
 </script>
 
@@ -20,22 +20,22 @@ const en = computed(() => String(lang.value || '').startsWith('en'));
       }}
     </p>
     <div class="not-found-suggestions">
-      <a :href="en ? '/en/' : '/'">{{ en ? 'Home' : '首页' }}</a>
-      <a href="/cooklikehoc/炒菜/README">{{ en ? 'By method' : '按做法找' }}</a>
-      <a href="/howtocook/dishes/vegetable_dish/西红柿炒鸡蛋">{{
+      <a :href="withBase(en ? '/en/' : '/')">{{ en ? 'Home' : '首页' }}</a>
+      <a v-if="!theme.staticDemo" :href="withBase('/cooklikehoc/炒菜/README')">{{ en ? 'By method' : '按做法找' }}</a>
+      <a :href="withBase('/howtocook/dishes/vegetable_dish/西红柿炒鸡蛋')">{{
         en ? 'Tomato eggs' : '西红柿炒鸡蛋'
       }}</a>
       <a href="https://mycook.alexander.xin/howtocook-images/">{{
         en ? 'Images' : '图片版'
       }}</a>
-      <a :href="en ? '/en/mcp-guide' : '/mcp-guide'">MCP</a>
-      <a :href="en ? '/en/help' : '/help'">{{ en ? 'Help' : '帮助' }}</a>
+      <a v-if="!theme.staticDemo" :href="withBase(en ? '/en/mcp-guide' : '/mcp-guide')">MCP</a>
+      <a :href="withBase(en ? '/en/help' : '/help')">{{ en ? 'Help' : '帮助' }}</a>
     </div>
     <div class="not-found-actions">
-      <a class="primary" :href="en ? '/en/' : '/'">{{
+      <a class="primary" :href="withBase(en ? '/en/' : '/')">{{
         en ? 'Back home' : '回首页'
       }}</a>
-      <a :href="en ? '/en/ai-agents' : '/ai-agents'">{{
+      <a v-if="!theme.staticDemo" :href="withBase(en ? '/en/ai-agents' : '/ai-agents')">{{
         en ? 'For AI agents' : '给 AI 用'
       }}</a>
     </div>

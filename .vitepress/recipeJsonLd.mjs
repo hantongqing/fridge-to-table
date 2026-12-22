@@ -74,19 +74,18 @@ export function recipeCategoryFromSegments(segments, isCooklike) {
     return isCooklike ? '中式家常菜' : '家常菜';
 }
 
-export function pageUrlFromRelativePath(relativePath) {
+export function pageUrlFromRelativePath(relativePath, siteUrl = SITE) {
     const file = String(relativePath || '').replace(/\\/g, '/');
     let path = `/${file.replace(/\.md$/i, '')}`;
     path = path.replace(/\/index$/i, '/');
     if (path.length > 1 && path.endsWith('/')) path = path.slice(0, -1);
-    return `${SITE}${path}`;
+    return `${siteUrl}${path}`;
 }
 
 export function toAbsoluteUrl(src, pageUrl = SITE) {
     if (!src) return null;
     if (/^https?:\/\//i.test(src)) return src.split('?')[0];
     if (src.startsWith('//')) return `https:${src.split('?')[0]}`;
-    if (src.startsWith('/')) return `${SITE}${src.split('?')[0]}`;
     try {
         return new URL(src, pageUrl).href.split('?')[0];
     } catch {

@@ -1,5 +1,5 @@
 <script setup>
-import { useData, useRoute, withBase } from 'vitepress';
+import { useData } from 'vitepress';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import {
   SITE,
@@ -11,9 +11,10 @@ import {
   recipeCategoryFromSegments,
   toAbsoluteUrl,
 } from '../recipeJsonLd.mjs';
+import { useSitePath } from './composables/useSitePath.js';
 
-const route = useRoute();
-const { page } = useData();
+const sitePath = useSitePath();
+const { page, theme } = useData();
 const extras = ref({});
 
 function isRecipePath(path) {
@@ -24,10 +25,10 @@ function isRecipePath(path) {
   return false;
 }
 
-const isRecipePage = computed(() => isRecipePath(route.path));
+const isRecipePage = computed(() => isRecipePath(sitePath.value));
 
 const recipeSource = computed(() => {
-  const path = normalizePath(route.path);
+  const path = normalizePath(sitePath.value);
   if (path.startsWith('/cooklikehoc')) return 'CookLikeHOC';
   if (path.startsWith('/howtocook')) return 'HowToCook';
   return null;
@@ -38,19 +39,18 @@ const recipeName = computed(() => {
   if (fromPage && fromPage !== 'MyCook') {
     return fromPage.replace(/的做法$/, '');
   }
-  const segments = normalizePath(route.path).split('/').filter(Boolean);
+  const segments = normalizePath(sitePath.value).split('/').filter(Boolean);
   return decodeURIComponent(segments[segments.length - 1] || '菜谱').replace(/-/g, ' ');
 });
 
 const recipeCategory = computed(() => {
-  const segments = normalizePath(route.path).split('/').filter(Boolean);
+  const segments = normalizePath(sitePath.value).split('/').filter(Boolean);
   const isCooklike = segments[0] === 'cooklikehoc';
   return recipeCategoryFromSegments(segments, isCooklike);
 });
 
 const pageUrl = computed(() => {
-  const path = withBase(normalizePath(route.path));
-  return path.startsWith('http') ? path : `${SITE}${path.startsWith('/') ? path : `/${path}`}`;
+  return `${theme.value.siteUrl || SITE}${normalizePath(sitePath.value)}`;
 });
 
 function listAfterHeading(root, headings) {
@@ -196,7 +196,7 @@ onMounted(() => {
 });
 
 watch(
-  () => route.path,
+  sitePath,
   () => {
     extras.value = {};
     // VitePress 换页后正文稍晚才挂上

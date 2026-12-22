@@ -1,9 +1,10 @@
 <script setup>
 import { computed } from 'vue';
-import { withBase } from 'vitepress';
+import { useData, withBase } from 'vitepress';
 import { useI18n } from './composables/useI18n';
 
 const { t } = useI18n();
+const { theme } = useData();
 
 const hrefs = [
   '/howtocook/starsystem/2Star',
@@ -23,7 +24,7 @@ const tiers = computed(() => {
 </script>
 
 <template>
-  <section class="difficulty-shelf" :aria-label="t('home.difficulty.aria')">
+  <section v-if="!theme.staticDemo" class="difficulty-shelf" :aria-label="t('home.difficulty.aria')">
     <div class="difficulty-head">
       <p class="difficulty-kicker">{{ t('home.difficulty.kicker') }}</p>
       <h2>{{ t('home.difficulty.title') }}</h2>
