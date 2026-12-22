@@ -1,0 +1,2 @@
+User-agent: *
+Sitemap: https://hantongqing.github.io/fridge-to-table/sitemap.xml
